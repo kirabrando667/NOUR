@@ -1,0 +1,77 @@
+:host{--nuit:#14123a;--or:#ffc54d;--cyan:#62d8ff;--rose:#ff72c6}
+*{box-sizing:border-box;margin:0;padding:0}
+:host{position:fixed;inset:0;display:grid;place-items:center;background:#0d0b26;color:#fff;font:600 16px "Trebuchet MS",system-ui,sans-serif}
+#stage{position:relative;overflow:hidden;width:min(100vw,177.78vh);aspect-ratio:16/9;container-type:size;background:url(assets/level1/decor.webp) center/cover}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{cursor:default}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#nom,#son{position:absolute;top:2%;z-index:4;background:var(--nuit);border:2px solid var(--or);border-radius:8px;padding:.4em 1em;font-size:max(12px,1.5cqw)}
+#nom{left:1.5%;letter-spacing:.08em}
+#nom small{display:block;color:var(--cyan);letter-spacing:0}
+#son{right:1.5%}
+#host{position:absolute;z-index:1;left:30%;bottom:41%;height:46%;transform:translateX(-50%);animation:souffle 3.5s ease-in-out infinite;filter:drop-shadow(0 6px 8px #0008)}
+[data-screen=accueil] #host{left:22%;bottom:5%;height:68%}
+/* sans panneau : la coupe du buste reste sous le bord de l’écran */
+[data-screen=intro] #host,[data-screen=victoire] #host,[data-screen=defaite] #host{left:24%;bottom:-25px;height:79%}
+#message{position:absolute;z-index:3;left:44%;top:22%;max-width:36%;background:#fff;color:var(--nuit);border-radius:18px 18px 18px 3px;padding:.8em 1.1em;font-size:max(13px,1.8cqw);animation:entre .3s}
+#message:empty{display:none}
+#jeu{position:absolute;z-index:2;inset:59% 5% 2%;display:none;flex-direction:column;gap:1.4cqh}
+[data-screen=jeu] #jeu{display:flex}
+#question{flex:1;display:grid;place-items:center;text-align:center;padding:.3em 1em;font-size:2.3cqw;background:linear-gradient(#2a2374f5,#14123af5);border:3px solid var(--cyan);border-radius:40px;box-shadow:0 0 22px #62d8ff88}
+.entre{animation:entre .5s}
+#reponses{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:9cqh;gap:1.4cqh 2cqw;min-height:19.4cqh}
+.reponse{display:flex;align-items:center;gap:.8em;padding:0 1.2em;text-align:left;font-size:1.8cqw;background:var(--nuit);border:2px solid var(--rose);border-radius:40px;animation:entre .35s;transition:transform .15s,background .2s}
+.reponse b{color:var(--or)}
+.reponse:enabled:hover{transform:scale(1.025);background:#362d91}
+.reponse.choisie{background:#d98a00;border-color:#fff}
+.reponse.juste{background:#14934a;box-shadow:0 0 24px #3dff8e;animation:pulse .5s 3}
+.reponse.faux{background:#c4223b;box-shadow:0 0 24px #ff4660;animation:secoue .4s 2}
+.choisie b{color:#fff}
+#carte{position:absolute;z-index:2;right:6%;bottom:8%;width:48%;text-align:center;padding:3cqh 2cqw;background:#14123af2;border:3px solid var(--or);border-radius:24px;box-shadow:0 0 30px #ffc54d77;animation:entre .5s}
+[data-screen=jeu] #carte,[data-screen=intro] #carte{display:none}
+h1{color:var(--or);font-size:4cqw;line-height:1.1}
+#texte{margin:3cqh 0;font-size:max(13px,1.8cqw)}
+#action{background:var(--or);color:var(--nuit);border:0;border-radius:40px;padding:.7em 2.2em;font-size:max(14px,2cqw);font-weight:800}
+[data-screen=defaite] #carte{border-color:#ff4660;box-shadow:0 0 30px #ff466077}
+[data-screen=victoire] #host{animation:saut .7s infinite}
+#confettis i{position:absolute;z-index:5;top:-3%;width:.8%;height:2%;pointer-events:none;animation:tombe 3s linear infinite both}
+@keyframes entre{from{opacity:0;translate:0 20px}}
+@keyframes souffle{50%{translate:0 -4px}}
+@keyframes saut{50%{translate:0 -18px}}
+@keyframes pulse{50%{scale:1.04}}
+@keyframes secoue{25%{translate:-8px}75%{translate:8px}}
+@keyframes tombe{to{top:105%;rotate:720deg}}
+/* Mobile en portrait */
+@media (max-aspect-ratio:1/1){
+ #stage{width:100vw;height:100vh;height:100dvh;aspect-ratio:auto}
+ #host{left:50%;bottom:54%;height:30.7%}
+ [data-screen=accueil] #host{left:50%;bottom:40%;height:50%}
+ #message{left:5%;right:5%;top:10%;max-width:none;font-size:15px}
+ #jeu{inset:47% 3% 1%}
+ #question{font-size:18px;border-radius:20px;overflow:auto}
+ #reponses{grid-template-columns:1fr;grid-auto-rows:7.5cqh;gap:1cqh;min-height:33cqh}
+ .reponse{font-size:15px}
+ #carte{left:5%;right:5%;bottom:4%;width:auto}
+ h1{font-size:26px}
+ [data-screen=intro] #host,[data-screen=victoire] #host,[data-screen=defaite] #host{left:50%;bottom:-25px;height:60%}
+ [data-screen=victoire] #host,[data-screen=defaite] #host{bottom:18%;height:50.5%}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}#confettis{display:none}}
+/* Téléphone en paysage : tout l'écran, boutons plus grands */
+@media (orientation:landscape) and (max-height:500px){
+ #stage{width:100vw;height:100vh;height:100dvh;aspect-ratio:auto}
+ #host{bottom:57%;height:42%}
+ #message{font-size:14px;top:16%}
+ #jeu{inset:43% 3% 2%;gap:2cqh}
+ #question{font-size:17px;border-radius:20px;overflow:auto}
+ #reponses{grid-auto-rows:15cqh;gap:2cqh 2cqw;min-height:32cqh}
+ .reponse{font-size:15px;line-height:1.1}
+ h1{font-size:24px}
+}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media (hover:none){.reponse:enabled:hover{transform:none}.reponse:enabled:not(.choisie,.juste,.faux):hover{background:var(--nuit)}}
+#message{overflow-wrap:anywhere}
+#menu1{position:absolute;left:50%;translate:-50% 0;top:2%;z-index:4;background:var(--or);color:var(--nuit);border:0;border-radius:8px;padding:.5em 1.2em;font-weight:800;font-size:max(12px,1.5cqw)}
+#stage.charge{visibility:hidden}
+:host::before{content:"Chargement…";position:absolute;inset:0;display:grid;place-items:center;color:var(--or)}
+#stage{z-index:1;background-color:#0d0b26}
