@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bowling du café-bibliothèque</title>
+<meta name="claude:search" content="Mini-jeu de bowling en pixel art dans un café-bibliothèque. On arrête une flèche de visée puis une jauge de puissance pour réussir 3 strikes parfaits en 5 lancers et gagner un sticker BRAVO.">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="level2.css">
+</head>
+<body>
+<header>
+  <div>Tentative <b id="tries">1/5</b><span id="dots"></span></div>
+  <div>Strikes parfaits <b id="perfect">0/3</b><span class="bar"><i id="progress"></i></span></div>
+  <button id="toMenu" type="button">Menu</button>
+  <button id="mute" type="button">Son activé</button>
+</header>
+<main><canvas id="game" tabindex="-1" aria-label="Piste de bowling"></canvas><video id="introVideo" src="assets/intro.mp4" playsinline preload="metadata"></video></main>
+<footer>
+  <p id="hint" aria-live="polite"></p>
+  <button id="introSound" type="button" hidden>Activer le son</button>
+  <button id="skip" type="button" hidden>Passer l’intro</button>
+  <button id="launch" type="button">LANCER</button>
+</footer>
+<section id="level2" hidden>
+<button id="raceMenu" type="button">Menu</button>
+<div id="af-game">
+  <div id="screen">
+    <canvas id="c" width="480" height="270" aria-label="Course vers Ain Franin"></canvas>
+    <div id="hud" hidden>
+      <div>VITESSE<b id="spd">0</b>km/h</div>
+      <div>TEMPS<b id="time">0.0</b><span id="state">SANS ACCIDENT</span></div>
+      <div>LA MER<b id="dist">4000</b>m</div>
+      <progress id="bar" max="1" value="0"></progress>
+    </div>
+    <section id="panel">
+      <h1 id="title">AIN FRANIN</h1>
+      <h2 id="sub">RETRO COASTAL RACE</h2>
+      <p id="msg">« Une petite balade jusqu'à la mer ? »</p>
+      <button id="start">START ENGINE</button>
+      <button id="next" hidden>CONTINUER</button>
+    </section>
+    <button id="restart" hidden aria-label="Recommencer">↻</button>
+  </div>
+  <div id="touch">
+    <div><button data-k="left" aria-label="Gauche">◀</button><button data-k="right" aria-label="Droite">▶</button></div>
+    <div><button data-k="brake">FREIN</button><button data-k="up">GAZ</button></div>
+  </div>
+</div>
+</section>
+<div id="level3" hidden></div>
+<template id="tpl3">
+<link rel="stylesheet" href="level3.css">
+<button id="menu3" type="button">Menu</button>
+<div id="scene">
+  <img id="fond" src="assets/fond.webp" alt="Une fille en pyjama regarde WhatsApp sur son téléphone">
+  <div id="ecran"><div id="app">
+    <div class="statut"><span>9:41</span><i></i><span>▮▮▮ 🔋</span></div>
+    <header>
+      <b class="retour">‹</b>
+      <img src="assets/avatar.svg" alt="">
+      <div class="contact"><strong>Aouchiche Adaptateur</strong><small id="presence">en ligne</small></div>
+      <svg viewBox="0 0 24 24"><path d="M3 7h12v10H3zM15 11l6-4v10l-6-4"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2 2c1 3 3 5 6 6l2-2 4 2v3c-9 2-18-7-16-16z"/></svg>
+      <b>⋮</b>
+    </header>
+    <div id="chat" aria-live="polite"></div>
+    <div id="reponses"></div>
+    <footer>
+      <div class="champ"><span>☺</span><em>Message</em>
+        <svg viewBox="0 0 24 24"><path d="M16 7l-7 8a2 2 0 003 3l7-8a4 4 0 00-6-6l-8 9a6 6 0 009 8l5-6"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3zM12 10a3.5 3.5 0 100 7 3.5 3.5 0 000-7"/></svg>
+      </div>
+      <div class="micro"><svg viewBox="0 0 24 24"><path d="M9 6a3 3 0 016 0v5a3 3 0 01-6 0zM6 11a6 6 0 0012 0M12 17v4"/></svg></div>
+    </footer>
+    <div class="barre"></div>
+    <div id="fin" hidden><h2></h2><p></p><button type="button">Recommencer</button></div>
+  </div></div>
+  <video id="intro3" playsinline preload="auto"></video>
+</div>
+<div id="boutons3"><button id="son3" type="button" hidden>Activer le son</button><button id="passer3" type="button" hidden>Passer l’intro</button></div>
+</template>
+<div id="level1" hidden></div>
+<template id="tpl1">
+<link rel="stylesheet" href="level1.css">
+<div id="stage" data-screen="accueil">
+  <div id="nom">NOUR<small id="score"></small></div>
+  <button id="son" aria-pressed="true">Sons : oui</button>
+  <img id="host" src="assets/level1/animateur.webp" alt="L’animateur">
+  <p id="message" role="status" dir="auto"></p>
+  <section id="jeu">
+    <h2 id="question" dir="auto"></h2>
+    <div id="reponses"></div>
+  </section>
+  <section id="carte">
+    <h1 id="titre" dir="auto"></h1>
+    <p id="texte"></p>
+    <button id="action"></button>
+  </section>
+  <div id="confettis" aria-hidden="true"></div>
+<button id="menu1">Menu</button>
+</div>
+</template>
+<div id="end" hidden>
+  <div class="card">
+    <h1 id="endTitle"></h1>
+    <p id="endText"></p>
+    <div id="reveal"><img id="sticker" alt=""></div>
+    <p id="unlocked">Sticker ajouté à ta collection</p>
+    <button id="again" type="button"></button>
+  </div>
+</div>
+<nav id="menu" hidden>
+  <h1>Menu principal</h1>
+  <div class="levels">
+    <button id="playQuiz" type="button"><b>Niveau 1</b>Quiz</button>
+    <button id="playRace" type="button" disabled><b>Niveau 2</b><span id="name2">Verrouillé</span></button>
+    <button id="playHome" type="button" disabled><b>Niveau 3</b><span id="name3">Verrouillé</span></button>
+    <button id="level4" type="button" disabled><b>Niveau 4</b><span id="name4">Verrouillé</span></button>
+  </div>
+  <button id="openAlbum" type="button">Collection</button>
+</nav>
+<nav id="album" hidden>
+  <h2 id="count">Collection</h2>
+  <h3>Niveau 1</h3>
+  <div class="album" id="slot1"></div>
+  <h3>Niveau 2</h3>
+  <div class="album three" id="slot2"></div>
+  <h3>Niveau 3</h3>
+  <div class="album" id="slot3"></div>
+  <h3>Niveau 4</h3>
+  <div class="album" id="slot4"></div>
+  <h3>Bonus</h3>
+  <div class="album one"><figure class="ferme"><div><img src="assets/bonus1.webp" alt="Sushis, verrouillé"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0110 0v3"/><rect x="4" y="10" width="16" height="11" rx="2"/></svg></div><figcaption>Verrouillé</figcaption></figure></div>
+    <p id="locked">La vidéo se débloque quand tous les stickers sont collectés.</p>
+    <button id="watch" type="button" hidden>Regarder la vidéo</button>
+    <div id="tv" hidden><div class="antennes"></div><div class="meuble"><div class="ecran"><video id="video" controls playsinline preload="metadata"></video></div><div class="molettes"><i></i><i></i><span></span></div></div></div>
+  <button id="back" type="button">Retour au menu</button>
+</nav>
+<div id="countdown"><p>Ouverture le 29 décembre 2026 à 04:20</p><b id="clock">--:--:--</b></div>
+<canvas id="fx"></canvas>
+<script src="level2.js"></script>
+<script src="level3-data.js"></script>
+<script src="level3.js"></script>
+<script src="level1-data.js"></script>
+<script src="level1.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
